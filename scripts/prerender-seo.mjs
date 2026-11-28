@@ -94,6 +94,21 @@ function apply(html, routePath, meta) {
     '</head>',
     `    <script type="application/ld+json">${jsonLd(routePath, meta)}</script>\n  </head>`,
   );
+  if (routePath === '/read') {
+    out = out.replace(
+      '<h1 class="intro-page-title"><span class="en">Slovak Railways Redesign</span><span class="sk">Redizajn železníc Slovensko</span></h1>',
+      '<h1 class="intro-page-title"><span class="en">The thesis</span><span class="sk">Bakalárska práca</span></h1>',
+    );
+  } else if (routePath !== '/') {
+    out = out.replace(
+      '<h1 class="intro-page-title">',
+      '<p class="intro-page-title">',
+    );
+    out = out.replace(
+      '</h1>\n              <p class="intro-eyebrow">',
+      '</p>\n              <p class="intro-eyebrow">',
+    );
+  }
   if (meta.file && meta.articleId) {
     const body = fs.readFileSync(path.join(root, 'public', meta.file), 'utf8');
     const empty = `<article id="${meta.articleId}"></article>`;
