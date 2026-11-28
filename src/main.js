@@ -2573,7 +2573,14 @@ function isScrollUrlSyncSuspended() {
     return Date.now() < scrollUrlSyncLockUntil;
 }
 
+import seoRoutes from './seo-routes.json';
+
 const SITE_ORIGIN = 'https://railwaydesign.xyz';
+
+function setMetaContent(selector, content) {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute('content', content);
+}
 
 function setCanonicalFromUrl(url) {
     let path = String(url || window.location.pathname || '/')
@@ -2581,18 +2588,52 @@ function setCanonicalFromUrl(url) {
         .split('#')[0];
     if (!path || path === '/index.html') path = '/';
     if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
-    const normalized = path;
-    const href = `${SITE_ORIGIN}${normalized}`;
-    let link = document.querySelector('link[rel="canonical"]');
-    if (!link) {
-        link = document.createElement('link');
-        link.setAttribute('rel', 'canonical');
-        document.head.appendChild(link);
+    const normalized = path.startsWith('/') ? path : `/${path}`;
+    const route = seoRoutes[normalized];
+    const robots = document.querySelector('meta[name="robots"]');
+
+    if (!route) {
+        document.title = 'Page not found — Slovak Railways Redesign';
+        const link = document.querySelector('link[rel="canonical"]');
+        if (link) link.remove();
+        if (robots) robots.setAttribute('content', 'noindex');
+        else {
+            const meta = document.createElement('meta');
+            meta.name = 'robots';
+            meta.content = 'noindex';
+            document.head.appendChild(meta);
+        }
+        return;
     }
-    link.setAttribute('href', href);
-    const og = document.querySelector('meta[property="og:url"]');
-    if (og) {
-        og.setAttribute('content', href);
+
+    const href = `${SITE_ORIGIN}${normalized === '/' ? '/' : normalized}`;
+    document.title = route.title;
+    setMetaContent('meta[name="description"]', route.description);
+    setMetaContent('meta[property="og:title"]', route.title);
+    setMetaContent('meta[property="og:description"]', route.description);
+    setMetaContent('meta[property="og:url"]', href);
+    setMetaContent('meta[name="twitter:title"]', route.title);
+    setMetaContent('meta[name="twitter:description"]', route.description);
+
+    if (route.index) {
+        if (robots) robots.remove();
+        let link = document.querySelector('link[rel="canonical"]');
+        if (!link) {
+            link = document.createElement('link');
+            link.setAttribute('rel', 'canonical');
+            document.head.appendChild(link);
+        }
+        link.setAttribute('href', href);
+    } else {
+        const link = document.querySelector('link[rel="canonical"]');
+        if (link) link.remove();
+        if (robots) robots.setAttribute('content', 'noindex, follow');
+        else {
+            const meta = document.createElement('meta');
+            meta.name = 'robots';
+            meta.content = 'noindex, follow';
+            document.head.appendChild(meta);
+        }
     }
 }
 

@@ -1,0 +1,54 @@
+{
+  "/": {
+    "title": "Slovak Railways Redesign — trains, wayfinding, 3D",
+    "description": "Bachelor thesis by Dalibor Itze for Slovak Railways: new liveries, wayfinding, design history and an interactive 3D train builder. Best in Design 2025.",
+    "index": true
+  },
+  "/read": {
+    "title": "Read the thesis — Slovak Railways Redesign",
+    "description": "Opening of the Slovak Railways thesis: the design problem, the colour system, and the livery, history, wayfinding and abroad chapters that follow.",
+    "index": true
+  },
+  "/new_visual": {
+    "title": "New visual identity and liveries — Slovak Railways",
+    "description": "The proposed new ZSSK livery on locomotives, KISS, Panter, Tatra trams and coaches, and the modular coating rules that hold the fleet together.",
+    "file": "content_new_visual.html",
+    "articleId": "new_visual_text",
+    "index": true
+  },
+  "/history": {
+    "title": "History of Slovak railway design — ZSSK redesign",
+    "description": "How Czechoslovak and Slovak railway liveries moved from post-war ČSD greens to Daniel Blonski’s 2008 ZSSK scheme and today’s mixed fleet still in use.",
+    "file": "content_history.html",
+    "articleId": "bakalarka_text",
+    "index": true
+  },
+  "/navigation_design": {
+    "title": "Wayfinding and navigation design for stations and trains",
+    "description": "Wayfinding for Slovak Railways: pictograms, exterior and interior signs, compartment marking, and how the station and train plaques are built.",
+    "file": "content_navigation_design.html",
+    "articleId": "navigation_design_text",
+    "index": true
+  },
+  "/abroad": {
+    "title": "Railway design abroad — Slovak Railways Redesign",
+    "description": "What Railjet, Cityjet, Nightjet, Westbahn, BWegt and České dráhy teach a new Slovak Railways livery, passenger identity and fleet system today.",
+    "file": "content_abroad.html",
+    "articleId": "abroad_text",
+    "index": true
+  },
+  "/sources": {
+    "title": "Sources and references — Slovak Railways Redesign",
+    "description": "Books, standards, interviews and archive manuals cited in the Slovak Railways Redesign thesis, from ČSD colour rules to the Blonski manual in full.",
+    "file": "content_sources.html",
+    "articleId": "sources_text",
+    "index": true
+  },
+  "/thanks": {
+    "title": "Thanks — Slovak Railways Redesign",
+    "description": "People who shaped the Slovak Railways Redesign thesis: Daniel Blonski, Ondrej Jób, Daniel Huber and Pavel Noga, plus the Best in Design 2025 award.",
+    "file": "content_thanks.html",
+    "articleId": "thanks_text",
+    "index": false
+  }
+}

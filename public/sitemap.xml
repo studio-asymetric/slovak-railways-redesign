@@ -2,27 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://railwaydesign.xyz/</loc>
-    <priority>1.0</priority>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://railwaydesign.xyz/read</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://railwaydesign.xyz/new_visual</loc>
-  </url>
-  <url>
-    <loc>https://railwaydesign.xyz/thanks</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://railwaydesign.xyz/history</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://railwaydesign.xyz/navigation_design</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://railwaydesign.xyz/abroad</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://railwaydesign.xyz/sources</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
 </urlset>

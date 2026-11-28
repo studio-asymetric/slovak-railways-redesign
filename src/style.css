@@ -1513,6 +1513,15 @@ body.hero-dismissed #site-fixed-bar {
   padding:0 1.5rem;
   border:none;
   width:70%}
+.intro-page-title {
+  font-family:Instrument Sans,sans-serif;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#ffffff59;
+  margin:0 0 .35rem;
+  line-height:1.5}
 .intro-eyebrow {
   font-family:Instrument Sans,sans-serif;
   font-size:.68rem;
